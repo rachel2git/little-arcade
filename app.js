@@ -126,6 +126,7 @@ function snake() {
           <option value="155">快速</option>
           <option value="220">中速</option>
           <option value="320">慢速</option>
+          <option value="480">極慢速</option>
         </select>
       </label>
       <button id="snake-toggle" class="primary">開始</button>
