@@ -1,0 +1,59 @@
+:root{font-family:system-ui,'Microsoft JhengHei',sans-serif;color:#192442;background:#f3f5fc;font-size:17px}*{box-sizing:border-box}body{margin:0}header{max-width:1180px;margin:auto;padding:30px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dce1f0}header span{font-size:14px;color:#66718a}.brand{font-weight:800;text-decoration:none;color:#2948c4;font-size:24px}main{max-width:1120px;margin:35px auto;padding:0 24px;min-height:70vh}h1{font-size:clamp(27px,4vw,42px);margin:10px 0}p{line-height:1.7}.intro p{color:#5364a3;font-size:13px;letter-spacing:.18em;font-weight:750}.games{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #c9d1e7;border-radius:12px;padding:12px 18px;background:#fff;color:#233761}button:hover{border-color:#2948c4;background:#eaf0ff}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e49c00;outline-offset:3px}button:disabled{cursor:default;opacity:.55}.game{padding:26px;text-align:left;border:0;box-shadow:0 5px 20px #2436780a;min-height:225px;display:flex;flex-direction:column;align-items:start;gap:12px}.game:nth-child(1){background:#2948c4;color:white;grid-column:span 2}.game:nth-child(2){background:#dff3ed}.game:nth-child(3){background:#e7e0ff}.game:nth-child(4){background:#ffe9c5}.game:nth-child(5){background:#f9dde7}.game strong{font-size:25px}.game small{font-size:15px;opacity:.8}.game .icon{font-size:37px;letter-spacing:.15em}.game .enter{margin-top:auto;font-size:15px}.toolbar{display:flex;justify-content:space-between;gap:12px}#rules{color:#63718b;max-width:800px}#stats{margin:18px 0;font-weight:650;color:#2948c4}#message{min-height:32px;font-size:19px;font-weight:650;text-align:center}footer{text-align:center;padding:24px;color:#7a8298;font-size:14px}.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:580px;margin:auto}.tile{height:112px;font-size:54px;background:#2948c4;color:white;box-shadow:0 4px 0 #152985}.tile.open{background:white;color:#253659;box-shadow:0 4px 0 #ced6ed}.tile.matched{background:#d5efe4;color:#246850;box-shadow:none;opacity:1}.quiz{max-width:650px;margin:30px auto;text-align:center;background:white;border-radius:22px;padding:30px}.equation{font-size:clamp(30px,6vw,56px);font-weight:750;letter-spacing:.02em;margin:26px 0}.quiz input{padding:12px;border:2px solid #bdc9e5;border-radius:10px;width:170px;font-size:26px;text-align:center}.primary{background:#2948c4;color:white;border-color:#2948c4}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0}.shape{font-size:110px;line-height:1.4;height:180px;display:grid;place-items:center}.tetris{display:flex;justify-content:center;align-items:start;gap:24px}.tetris canvas{width:min(58vw,300px);height:auto;background:#15203a;border-radius:8px}.side{max-width:210px;display:grid;gap:12px}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pad button{padding:13px}.solitaire{background:#126657;border-radius:20px;padding:22px;color:white;overflow-x:auto}.soltop,.columns{display:grid;grid-template-columns:repeat(7,minmax(48px,1fr));gap:12px;min-width:570px}.soltop{margin-bottom:24px}.pile{height:104px;border:2px dashed #ffffff65;border-radius:9px;display:flex;align-items:center;justify-content:center;color:white;background:#ffffff0b;padding:0}.card{height:104px;background:#fff;border:1px solid #d4d9dc;border-radius:9px;color:#1c2942;padding:5px;text-align:left;font-size:20px;font-weight:750;width:100%;box-shadow:0 2px 3px #002b3340}.red{color:#c32c47}.card.down{background:repeating-linear-gradient(45deg,#2948c4,#2948c4 5px,#3657d1 5px,#3657d1 10px);border:3px solid #eee}.selected{outline:4px solid #ffcc45;outline-offset:1px}.column{position:relative;min-height:370px}.column .card{position:absolute;left:0}.solactions{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}[hidden]{display:none!important}@media(max-width:700px){.games{grid-template-columns:1fr 1fr}.game{padding:20px;min-height:200px}.game:nth-child(1){grid-column:span 2}header span{display:none}main{padding:0 14px}.tile{height:90px;font-size:46px}.tetris{gap:12px}.side{font-size:14px}.quiz{padding:22px 14px}.solitaire{padding:12px}.game strong{font-size:21px}}@media(prefers-reduced-motion:no-preference){button{transition:background .15s,transform .15s}.game:hover{transform:translateY(-4px)}}
+
+/* Keep each card label inside the exposed, clickable top strip. */
+.column .card{display:flex;align-items:flex-start;justify-content:flex-start;padding:6px 8px;line-height:28px;white-space:nowrap}.column .card.down{pointer-events:none}
+
+/* Gameplay refinements */
+#stats{margin-bottom:4px}#record{display:inline-block;margin:4px 0 18px;padding:7px 12px;border-radius:999px;background:#e4e9f8;color:#3f4d72;font-size:14px;font-weight:700}
+.memory{max-width:700px;gap:14px}.tile{height:140px;font-size:76px}
+.next-question{background:#ffd45c!important;color:#17274a!important;border:2px solid #a66b00!important;font-weight:800;box-shadow:0 4px 0 #a66b00}.next-question:hover{background:#ffe58f!important}
+.tetris,.tetris canvas,.tetris .pad{touch-action:none;overscroll-behavior:contain}.tetris .pad button{touch-action:manipulation}
+.columns{align-items:start}.column{display:block;position:relative;min-height:290px!important}.column .pile{width:100%}.column .card{position:absolute;top:var(--top);left:0;height:104px;display:block;padding:7px;text-align:left;font-size:22px;line-height:1.05;white-space:nowrap}.column .card.down{height:104px}.column:has(.card)>.pile{display:flex}.column:not(:has(.card))>.pile{height:104px}.pile,.card{align-items:flex-start;justify-content:flex-start;text-align:left}
+.card-corner{position:absolute;top:7px;left:8px;display:flex;flex-direction:row;align-items:baseline;gap:2px;font-size:21px;font-weight:850;line-height:1;letter-spacing:-.04em;pointer-events:none}.card-corner span:last-child{font-size:20px;line-height:1}
+.soltop .card{position:relative}
+#rules:empty{display:none}
+#play:has(.solitaire) .solactions{width:min(1320px,calc(100vw - 28px));margin:0 0 14px 50%;transform:translateX(-50%);justify-content:flex-end}
+#play:has(.solitaire) .solitaire{width:min(1320px,calc(100vw - 28px));min-height:680px;margin-left:50%;transform:translateX(-50%);padding:30px}
+#play:has(.solitaire) .soltop,#play:has(.solitaire) .columns{max-width:1060px;margin-left:auto;margin-right:auto}
+@media(max-width:700px){#play:has(.solitaire) .solitaire{min-height:620px;padding:14px}}
+@media(max-width:700px){.memory{gap:9px}.tile{height:108px;font-size:64px;padding:4px}}@media(max-width:420px){.tile{height:92px;font-size:56px}.tetris canvas{width:min(60vw,270px)}.tetris .side{max-width:34vw}}
+
+/* Fit all seven solitaire columns on mobile without horizontal scrolling. */
+@media(max-width:700px){
+  #play:has(.solitaire) .solactions{width:100%;margin:0 0 14px;transform:none}
+  #play:has(.solitaire) .solitaire{width:100%;max-width:100%;min-height:620px;margin-left:0;transform:none;padding:7px;overflow-x:hidden}
+  #play:has(.solitaire) .soltop,#play:has(.solitaire) .columns{width:100%;min-width:0;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  #play:has(.solitaire) .soltop{margin-bottom:18px}
+  #play:has(.solitaire) .pile,#play:has(.solitaire) .card{height:76px;min-width:0;border-radius:6px;padding:3px;font-size:11px;overflow:hidden}
+  #play:has(.solitaire) .column .card,#play:has(.solitaire) .column .card.down{height:76px}
+  #play:has(.solitaire) .column:not(:has(.card))>.pile{height:76px}
+  #play:has(.solitaire) .card-corner{top:5px;left:5px;gap:1px;font-size:15px;letter-spacing:-.06em}
+  #play:has(.solitaire) .card-corner span:last-child{font-size:14px}
+}
+
+/* Minesweeper */
+.game:nth-child(6){background:#dff3ed}
+.mine-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px auto 14px}.mine-controls span{color:#5364a3;font-weight:650}
+.mine-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;width:min(100%,486px);margin:0 auto;padding:10px;border-radius:18px;background:#27365f;touch-action:manipulation;user-select:none}
+.mine-cell{aspect-ratio:1;padding:0;border:0;border-radius:7px;background:#e3e9f8;color:#233761;font-size:clamp(17px,4vw,25px);font-weight:850;box-shadow:inset 0 -4px 0 #b4bfdc;display:grid;place-items:center}.mine-cell:hover{background:#f3f6ff}.mine-cell.open{background:#fff;box-shadow:inset 0 0 0 1px #ced6e8;opacity:1}.mine-cell.flagged{background:#ffe3a3}.mine-cell.n1{color:#2358d2}.mine-cell.n2{color:#198260}.mine-cell.n3{color:#d53755}.mine-cell.n4,.mine-cell.n5,.mine-cell.n6,.mine-cell.n7,.mine-cell.n8{color:#7141a8}
+@media(max-width:700px){.mine-grid{gap:3px;padding:7px;border-radius:14px}.mine-cell{border-radius:5px;box-shadow:inset 0 -3px 0 #b4bfdc}.mine-controls{align-items:stretch;flex-direction:column;gap:6px}.mine-controls span{text-align:center;font-size:14px}}
+
+.game:nth-child(7){background:#e2f2c9}
+.snake{max-width:360px;margin:16px auto}
+.snake-field{position:relative;width:min(100%,320px);margin:0 auto}
+.snake canvas{display:block;width:100%;height:auto;border-radius:14px}
+.snake-food-flash{position:absolute;width:3.75%;aspect-ratio:1;border-radius:50%;background:#ff9484;pointer-events:none;animation:snake-food-pop 240ms ease-out both}
+@keyframes snake-food-pop{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  35%{opacity:1;transform:translate(-50%,-50%) scale(1.65);background:#ffe6b3}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}
+}
+@media(prefers-reduced-motion:reduce){.snake-food-flash{display:none}}
+.snake-controls{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:12px}
+.game-speed{display:flex;align-items:center;gap:8px}
+.tetris-speed{flex-wrap:wrap}
+.game-speed select{font:inherit;min-height:44px;padding:4px 10px;border:1px solid #6474a3;border-radius:8px;background:#fff;color:#233761}
+.snake-pad{display:grid;grid-template-columns:repeat(3,52px);gap:6px}
+.snake-pad button{min-height:44px;padding:0;font-size:22px;touch-action:manipulation}
+.snake-pad button:first-child{grid-column:2}
+.snake-pad button:nth-child(2){grid-column:1}
