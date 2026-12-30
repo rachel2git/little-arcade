@@ -105,7 +105,7 @@ function snake() {
   };
   const body = [[10, 10], [9, 10], [8, 10]];
   let direction = directions.ArrowRight;
-  let pending = null;
+  const turns = [];
   let score = 0;
   let timer;
   let finished = false;
@@ -191,8 +191,7 @@ function snake() {
   }
 
   function step() {
-    direction = pending ?? direction;
-    pending = null;
+    direction = turns.shift() ?? direction;
     const x = body[0][0] + direction[0];
     const y = body[0][1] + direction[1];
     const eating = x === food[0] && y === food[1];
@@ -229,18 +228,19 @@ function snake() {
   function steer(next) {
     if (finished || (started && timer === undefined)) return;
     if (!started) resume();
-    if (!hasMoved) {
+    if (!hasMoved && !turns.length) {
       const tailStep = next === directions.ArrowLeft ? 1 : -1;
       body[1][0] = body[0][0] + tailStep;
       body[2][0] = body[0][0] + 2 * tailStep;
       if (occupies(...food, body)) food = placeFood();
-      pending = next;
+      turns.push(next);
       draw();
       return;
     }
-    if (pending || direction === next) return;
-    if (next[0] + direction[0] === 0 && next[1] + direction[1] === 0) return;
-    pending = next;
+    const previous = turns.at(-1) ?? direction;
+    if (turns.length >= 2 || previous === next) return;
+    if (next[0] + previous[0] === 0 && next[1] + previous[1] === 0) return;
+    turns.push(next);
   }
 
   function keydown(event) {
